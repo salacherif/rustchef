@@ -2,48 +2,73 @@
 
 A CyberChef-inspired command-line utility written in Rust.
 
-RustChef provides common data transformation, encoding, decoding, hashing, extraction, and analysis operations directly from the terminal. The project focuses on clean architecture, modularity, testing, and reproducibility.
+RustChef provides common data transformation, encoding, decoding, hashing, extraction, and text analysis operations directly from the terminal. The project was developed as part of a Rust programming course and focuses on modularity, testing, reproducibility, and clean command-line interface design.
 
 ---
 
-## Features
+# Features
 
-RustChef currently implements 15 operations:
+RustChef implements the following operations:
 
-1. Base64 Encode
-2. Base64 Decode
-3. Hex Encode
-4. Hex Decode
-5. URL Encode
-6. URL Decode
-7. SHA-256 Hash
-8. MD5 Hash
-9. ROT13
-10. XOR Encoding
-11. Extract IPv4 Addresses
-12. Extract Email Addresses
-13. Extract URLs
-14. Text Statistics
-15. Entropy Estimation
-
-Additionally, Base64 encoding supports reading input from a file using the `--file` option.
+| Operation | Description |
+|-----------|-------------|
+| Base64 Encode | Encode text into Base64 |
+| Base64 Decode | Decode Base64 text |
+| Hex Encode | Encode text into hexadecimal |
+| Hex Decode | Decode hexadecimal text |
+| URL Encode | Encode URLs |
+| URL Decode | Decode URLs |
+| SHA-256 | Compute SHA-256 hash |
+| MD5 | Compute MD5 hash |
+| ROT13 | Apply ROT13 cipher |
+| XOR | XOR encoding with a key |
+| Extract IP | Extract IPv4 addresses |
+| Extract Email | Extract email addresses |
+| Extract URL | Extract HTTP/HTTPS URLs |
+| Text Statistics | Count characters, words, lines and bytes |
+| Entropy | Estimate Shannon entropy |
 
 ---
 
-## Project Structure
+# Bonus Feature
+
+RustChef also supports reading input from a text file for Base64 encoding.
+
+Example:
+
+```bash
+cargo run -- base64-encode --file samples/input.txt
+```
+
+---
+
+# Project Structure
 
 ```
 rustchef/
+│
+├── samples/
+│   ├── input.txt
+│   └── mixed.txt
+│
+├── screenshots/
+│   ├── 01_project_structure.png
+│   ├── 02_help.png
+│   ├── 03_base64.png
+│   ├── 04_hashing.png
+│   ├── 05_extraction.png
+│   ├── 06_cargo_test.png
+│   ├── 07_cargo_fmt.png
+│   ├── 08_cargo_clippy.png
+│   ├── 09_docker_build.png
+│   ├── 10_docker_run.png
+│   └── 11_docker_file.png
 │
 ├── src/
 │   ├── main.rs
 │   ├── cli.rs
 │   ├── operations.rs
 │   └── utils.rs
-│
-├── samples/
-│   ├── input.txt
-│   └── mixed.txt
 │
 ├── Cargo.toml
 ├── Cargo.lock
@@ -54,19 +79,19 @@ rustchef/
 
 ---
 
-## Installation
+# Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/rustchef.git
+git clone https://github.com/salacherif/rustchef.git
 cd rustchef
 ```
 
-Build the project:
+Build:
 
 ```bash
-cargo build --release
+cargo build
 ```
 
 Run:
@@ -77,12 +102,12 @@ cargo run -- --help
 
 ---
 
-## Usage
+# Usage Examples
 
-### Base64 Encode
+## Base64 Encode
 
 ```bash
-cargo run -- base64-encode "hello"
+cargo run -- base64-encode hello
 ```
 
 Output
@@ -91,10 +116,12 @@ Output
 aGVsbG8=
 ```
 
-### Base64 Decode
+---
+
+## Base64 Decode
 
 ```bash
-cargo run -- base64-decode "aGVsbG8="
+cargo run -- base64-decode aGVsbG8=
 ```
 
 Output
@@ -103,22 +130,44 @@ Output
 hello
 ```
 
-### SHA-256
+---
+
+## Hex Encode
 
 ```bash
-cargo run -- sha256 "hello"
+cargo run -- hex-encode hello
 ```
 
-### MD5
+---
+
+## Hex Decode
 
 ```bash
-cargo run -- md5 "hello"
+cargo run -- hex-decode 68656c6c6f
 ```
 
-### ROT13
+---
+
+## SHA-256
 
 ```bash
-cargo run -- rot13 "hello"
+cargo run -- sha256 hello
+```
+
+---
+
+## MD5
+
+```bash
+cargo run -- md5 hello
+```
+
+---
+
+## ROT13
+
+```bash
+cargo run -- rot13 hello
 ```
 
 Output
@@ -127,67 +176,75 @@ Output
 uryyb
 ```
 
-### XOR
+---
+
+## XOR
 
 ```bash
-cargo run -- xor "hello" "key"
+cargo run -- xor hello key
 ```
 
-### URL Encode
+---
+
+## URL Encode
 
 ```bash
 cargo run -- url-encode "hello world"
 ```
 
-### URL Decode
+---
+
+## URL Decode
 
 ```bash
-cargo run -- url-decode "hello%20world"
+cargo run -- url-decode hello%20world
 ```
 
-### Extract IP
+---
+
+## Extract IP
 
 ```bash
 cargo run -- extract-ip "IP 192.168.1.1 and 10.0.0.5"
 ```
 
-### Extract Email
+---
+
+## Extract Email
 
 ```bash
 cargo run -- extract-email "Contact: alice@test.com"
 ```
 
-### Extract URL
+---
+
+## Extract URL
 
 ```bash
 cargo run -- extract-url "Visit https://example.com"
 ```
 
-### Text Statistics
+---
+
+## Text Statistics
 
 ```bash
 cargo run -- text-stats "hello world"
 ```
 
-### Entropy
+---
+
+## Entropy
 
 ```bash
-cargo run -- entropy "hello"
+cargo run -- entropy hello
 ```
 
 ---
 
-## Reading Input From a File
+# Testing
 
-Example:
-
-```bash
-cargo run -- base64-encode --file samples/input.txt
-```
-
----
-
-## Running Tests
+Run all tests:
 
 ```bash
 cargo test
@@ -195,7 +252,7 @@ cargo test
 
 ---
 
-## Code Formatting
+# Formatting
 
 ```bash
 cargo fmt --check
@@ -203,7 +260,7 @@ cargo fmt --check
 
 ---
 
-## Static Analysis
+# Static Analysis
 
 ```bash
 cargo clippy -- -D warnings
@@ -211,9 +268,9 @@ cargo clippy -- -D warnings
 
 ---
 
-## Docker
+# Docker
 
-Build the image:
+Build the Docker image:
 
 ```bash
 docker build -t rustchef .
@@ -225,7 +282,7 @@ Run:
 docker run --rm rustchef base64-encode hello
 ```
 
-Reading a mounted file:
+Run using a mounted file:
 
 ```bash
 docker run --rm -v "%cd%\samples:/samples" rustchef base64-encode --file /samples/input.txt
@@ -233,38 +290,58 @@ docker run --rm -v "%cd%\samples:/samples" rustchef base64-encode --file /sample
 
 ---
 
-## Dependencies
+# Dependencies
 
 - clap
 - anyhow
-- base64
-- hex
+- regex
 - sha2
 - md5
-- regex
+- base64
+- hex
 - urlencoding
 
 ---
 
-## Limitations
+# Execution Evidence
 
-- Supports UTF-8 text only.
-- XOR operation outputs hexadecimal.
-- IPv4 extraction uses regular expressions.
-- Does not currently support binary files.
+Execution screenshots are available in the **screenshots/** directory.
+
+They include:
+
+- Project structure
+- Help message
+- Base64 encoding
+- Hashing operations
+- Extraction operations
+- cargo test
+- cargo fmt
+- cargo clippy
+- Docker build
+- Docker run
+- File input example
 
 ---
 
-## Future Improvements
+# Limitations
 
-- File support for every operation.
-- Output redirection.
-- Chained operations.
-- Interactive mode.
-- JSON output.
+- UTF-8 text only
+- IPv4 extraction only
+- Binary files are not supported
+- File input is currently implemented for Base64 encoding
 
 ---
 
-## License
+# Future Improvements
 
-This project was developed for educational purposes.
+- File support for every operation
+- Output file option
+- Interactive mode
+- JSON output
+- Chained transformations
+
+---
+
+# License
+
+This project was developed for educational purposes as part of a Rust programming course.
